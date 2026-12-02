@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aman Kumar, AI researcher</title>
+<meta name="description" content="Aman Kumar, AI researcher in computer vision and NLP. Manipulation and anomaly detection, leakage-free evaluation and calibrated uncertainty. CVPR Unit, ISI Kolkata, with the University of Salford.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aman Kumar, AI researcher">
+<meta property="og:description" content="Catching the quiet failures of vision models: manipulation and anomaly detection, honest benchmarks, calibrated uncertainty.">
+<meta property="og:url" content="https://amankumar12s.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2448d8">
+<link rel="canonical" href="https://amankumar12s.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232448d8'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: precise and calm, a researcher's notebook with one live instrument in it
+IDEA: a detector's monitoring console; the page watches a stream and flags the quiet failure
+PICTURE: live CUSUM stream monitor across the hero; splice-finding and conformal demos in Research
+COLOUR and TYPE: white / deep ink, cobalt for the detector, crimson only for flagged things; Schibsted Grotesk, JetBrains Mono for instrument readouts
+LAYOUT: stacked strips on one 1120px axis; section titles in a left rail on wide screens
+*/
+:root{--bg:#ffffff;--ink:#14161b;--mute:#596070;--line:#e3e6ec;--panel:#f4f6f9;--blue:#2448d8;--blue-soft:#eaefff;--alarm:#d2204f;--alarm-soft:#fde8ee;--on-blue:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1218;--ink:#e8ebf1;--mute:#9aa3b3;--line:#262c38;--panel:#161b24;--blue:#86a2ff;--blue-soft:#1b2440;--alarm:#ff6f8e;--alarm-soft:#3a1a24;--on-blue:#0f1218}}
+:root[data-theme=dark]{--bg:#0f1218;--ink:#e8ebf1;--mute:#9aa3b3;--line:#262c38;--panel:#161b24;--blue:#86a2ff;--blue-soft:#1b2440;--alarm:#ff6f8e;--alarm-soft:#3a1a24;--on-blue:#0f1218;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:9}
+.skip:focus{left:12px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+@media (min-width:900px){.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:18px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 10px;font-size:15px;font-weight:500;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+
+/* hero */
+.hero{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(28px,4vw,48px)}
+.id{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.avatar{width:84px;height:84px;border-radius:50%;flex:none;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font-weight:700;font-size:28px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.02;margin:0;font-weight:750;letter-spacing:-.02em}
+h1 small{font-size:.32em;font-weight:500;color:var(--mute);letter-spacing:0;vertical-align:.9em;margin-left:.4em}
+.role{margin:6px 0 0;color:var(--mute);font-size:16px}
+.lead{font-size:clamp(22px,3vw,30px);line-height:1.3;font-weight:450;max-width:34em;margin:32px 0 0;text-wrap:balance;letter-spacing:-.01em}
+.lead span{color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;background:var(--bg)}
+.chip:hover{border-color:var(--ink)}
+.chip svg{width:17px;height:17px;flex:none}
+.chip.cv{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{margin-top:20px;display:inline-block;background:var(--blue-soft);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:15px}
+
+/* monitor */
+.monitor{margin-top:clamp(28px,4vw,44px);border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px}
+.mhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin:2px 4px 12px}
+.mhead h2{font-size:17px;margin:0;font-weight:650}
+.mhead p{margin:0;color:var(--mute);font-size:14px;max-width:46em}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--alarm)}
+.live.paused i{background:var(--mute)}
+.fig{position:relative;min-height:300px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.fig>canvas,.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plabel{position:absolute;left:10px;font-size:12.5px;color:var(--mute);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:1px 6px;border-radius:5px;pointer-events:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--alarm);border-color:var(--alarm);color:var(--on-blue)}
+.btn.primary:hover{filter:brightness(1.07)}
+.range{display:flex;align-items:center;gap:10px;font-size:15px}
+.range input{flex:1 1 150px;max-width:240px;height:44px;accent-color:var(--blue)}
+.range output{min-width:2.6em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.stats div{background:var(--bg);padding:10px 12px}
+.stats b{display:block;font-size:clamp(18px,2.2vw,22px);font-weight:500;line-height:1.2}
+.stats span{font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13.5px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
+@media (max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor{padding:10px}.fig{min-height:260px}}
+
+/* sections */
+section.s{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0}
+.sg{display:grid;gap:20px 48px}
+@media (min-width:900px){.sg{grid-template-columns:230px minmax(0,1fr)}}
+h2.t{font-size:clamp(28px,3.2vw,36px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:650}
+p{margin:0 0 14px}
+.prose{max-width:40em}
+.prose p:last-child{margin-bottom:0}
+.muted{color:var(--mute)}
+.small{font-size:14.5px}
+ul.clean{list-style:none;padding:0;margin:0}
+
+/* now list */
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.now div{border-left:2px solid var(--blue);padding:2px 0 2px 14px}
+.now b{display:block;font-weight:650}
+.now span{color:var(--mute);font-size:15px}
+@media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
+
+/* pillars */
+.pillar{display:grid;gap:24px 40px;align-items:start;padding:8px 0 40px}
+.pillar+.pillar{border-top:1px dashed var(--line);padding-top:40px}
+@media (min-width:980px){.pillar{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.q{font-size:19px;line-height:1.4;margin:6px 0 14px;color:var(--mute);font-style:italic}
+.pillar ul{margin:0 0 14px;padding-left:1.15em}
+.pillar li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.tag.red{background:var(--alarm-soft);color:var(--alarm)}
+.demo{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.demo h4{margin:0 0 4px;font-size:16px;font-weight:650}
+.demo .muted{font-size:14.5px;margin-bottom:12px}
+.sq{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:0 auto;border-radius:10px;overflow:hidden;background:#000;cursor:crosshair}
+.sq canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{min-height:42px;padding:0 13px;border:0;background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.status{min-height:3.2em;font-size:15px;margin:12px 0 0}
+.cf{min-height:280px}
+
+/* publications */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters em{font-style:normal;opacity:.6;margin-left:4px}
+.pubs{counter-reset:p;list-style:none;padding:0;margin:0}
+.pubs li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pubs li:first-child{padding-top:0}
+.pubs .n{color:var(--mute);font-size:14px;padding-top:3px}
+.pubs .ti{font-weight:650;font-size:18px;line-height:1.35;text-wrap:pretty}
+.pubs .au{font-size:15.5px;color:var(--mute);margin-top:4px}
+.pubs .au b{color:var(--ink);font-weight:650}
+.pubs .ve{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:15px}
+.pubs .ve a{font-weight:600}
+.foot{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 30px 26px;border-left:2px solid var(--line);margin-left:6px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.tl .when{font-size:14px;color:var(--mute)}
+.tl .org{color:var(--mute);margin:2px 0 8px;font-size:15.5px}
+.tl ul{margin:0;padding-left:1.1em}
+.tl li li{margin:4px 0;font-size:16px}
+.tl li li::before{display:none}
+.tl li li{border:0;padding:0;margin-left:0}
+
+/* projects + lists */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.proj ul{padding-left:1.1em;margin:8px 0 0}
+.proj li{margin:5px 0;font-size:16px}
+.stack{font-size:14px;color:var(--mute);margin-top:2px}
+dl.sk{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 20px;margin:0}
+dl.sk dt{font-weight:650}
+dl.sk dd{margin:0;color:var(--mute)}
+@media (max-width:600px){dl.sk{grid-template-columns:minmax(0,1fr)}dl.sk dd{margin-bottom:8px}}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.list li:last-child{border:0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.contact a,.contact div{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.contact a:hover{border-color:var(--ink)}
+.contact span{display:block;font-size:13.5px;color:var(--mute)}
+.contact b{font-weight:600;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Aman Kumar</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap hero" id="top">
+  <div class="id">
+    <!-- Add photo.jpg to the repo to show your picture; until then the initials show. -->
+    <div class="avatar" aria-hidden="true"><img src="photo.jpg" alt="" onerror="this.remove()"><span>AK</span></div>
+    <div>
+      <h1>Aman Kumar<small>StM IEEE</small></h1>
+      <p class="role">AI researcher in computer vision and NLP. Research intern at the CVPR Unit, ISI Kolkata, jointly with the University of Salford, UK.</p>
+    </div>
+  </div>
+
+  <p class="lead">Vision models rarely fail loudly. They fail quietly: <span>a confident wrong answer, an edited image that slips through, a result that doesn't hold up on new data.</span> I work on catching those failures.</p>
+
+  <div class="links">
+    <a class="chip cv" href="CV_Aman_Kumar.pdf">Download CV</a>
+    <a class="chip" href="https://scholar.google.com/citations?user=nBbi_8wAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6.5 9.6V16c0 1.9 3 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.4L12 16.2l-6.5-3.6Z"/></svg>Google Scholar</a>
+    <a class="chip" href="https://github.com/amankumar12S"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    <a class="chip" href="https://www.linkedin.com/in/aman-kumar-4a415a287"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v4.9h-4v-11Z"/></svg>LinkedIn</a>
+    <a class="chip" href="mailto:ak2281198@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>ak2281198@gmail.com</a>
+  </div>
+  <p class="note">I'm applying to Master's and Ph.D. programs for Fall 2027.</p>
+
+  <div class="monitor" aria-labelledby="mon-h">
+    <div class="mhead">
+      <h2 id="mon-h">A detector watching a video stream</h2>
+      <span class="live" id="live"><i></i><span id="live-t">Live</span></span>
+      <p>Each frame gets an anomaly score. A CUSUM detector adds up evidence and raises an alarm when it crosses the threshold. Splice an edit into the stream and see how fast it's caught. A higher threshold means fewer false alarms but slower detection.</p>
+    </div>
+    <div class="fig" id="mfig">
+      <canvas id="mc" role="img" aria-label="Live chart of frame anomaly scores and the CUSUM statistic with alarms"></canvas>
+      <span class="plabel" style="top:8px">Frame anomaly score</span>
+      <span class="plabel" style="top:calc(55% + 12px)">CUSUM statistic</span>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:color-mix(in srgb,var(--alarm) 20%,transparent)"></i>Edited frames</span>
+      <span><i class="sw" style="background:var(--alarm);border-radius:50%"></i>Edit caught</span>
+      <span><i class="sw" style="border:2px solid var(--mute);border-radius:50%"></i>False alarm</span>
+      <span><i class="sw" style="height:0;border-top:2px dashed var(--alarm);border-radius:0"></i>Threshold</span>
+    </div>
+    <div class="ctrl">
+      <button class="btn primary" id="inject" type="button">Splice an edit</button>
+      <button class="btn" id="pause" type="button" aria-pressed="false">Pause</button>
+      <label class="range">Threshold <input id="hth" type="range" min="1.5" max="10" step="0.5" value="5"><output id="h-val" class="mono">5.0</output></label>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div><b class="mono" id="r-caught">0/0</b><span>Edits caught</span></div>
+      <div><b class="mono" id="r-delay">–</b><span>Last detection delay, frames</span></div>
+      <div><b class="mono" id="r-fa">0</b><span>False alarms</span></div>
+      <div><b class="mono" id="r-arl">–</b><span>Clean frames per false alarm</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="s" id="about">
+  <div class="wrap sg">
+    <h2 class="t">About</h2>
+    <div>
+      <div class="prose">
+        <p>I'm a final-year B.Tech student in Computer Science and Engineering (Data Science) at Sikkim Manipal Institute of Technology, and a research intern in the CVPR Unit at the Indian Statistical Institute, Kolkata, working with Prof. Umapada Pal (ISI) and Dr. Shivakumara Palaiahnakote (University of Salford).</p>
+        <p>My research is about catching the failures of vision models: detecting manipulation and anomalies without raising false alarms, and testing models honestly through leakage-free evaluation and calibrated uncertainty. I co-founded <a href="https://evineura.github.io/">Evineura</a>, a student-led lab on AI perception safety, where I lead the Detect and Certify pillars.</p>
+      </div>
+      <div class="now">
+        <div><b>CVPR Unit, ISI Kolkata</b><span>Vision-language sentiment in Indian editorial cartoons, and text recognition in degraded images</span></div>
+        <div><b>Evineura</b><span>Co-founder, leading Detect (manipulation detection) and Certify (benchmarks and audits)</span></div>
+        <div><b>7 papers in 2026</b><span>Including IEEE DSAA, ICVGIP and IEEE SPACE, with 4 oral presentations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="research">
+  <div class="wrap sg">
+    <h2 class="t">Research</h2>
+    <div>
+      <p class="prose muted" style="margin-bottom:32px">At Evineura I lead two of the lab's research pillars. Both demos below run in your browser on simulated data, to show the ideas rather than report results.</p>
+
+      <div class="pillar">
+        <div>
+          <span class="tag red">Detect</span>
+          <h3 style="margin-top:10px">Anomaly and manipulation detection</h3>
+          <p class="q">Was this frame edited, or has the stream gone wrong, and how often do we raise a false alarm?</p>
+          <ul>
+            <li>Localising edits in space and time</li>
+            <li>Sequential detection on video streams with false-alarm control</li>
+            <li>Editor attribution</li>
+          </ul>
+          <p class="small muted">Related: SpectraForge (IEEE DSAA 2026) fuses frequency and spatial cues to detect synthetic dermatology images. The live monitor at the top of this page shows sequential detection.</p>
+        </div>
+        <div class="demo">
+          <h4>Find the edit</h4>
+          <p class="muted">A patch of this texture was smoothed and pasted back in. Click where you think it is, then compare views. The edit is hard to see by eye, but it stands out in the high-frequency residual.</p>
+          <div class="sq"><canvas id="dc" tabindex="0" role="img" aria-label="Texture image with a hidden edited patch. Click to guess its location."></canvas></div>
+          <div class="ctrl">
+            <div class="seg" role="group" aria-label="View">
+              <button type="button" data-v="img" aria-pressed="true">Image</button>
+              <button type="button" data-v="res" aria-pressed="false">Residual</button>
+              <button type="button" data-v="map" aria-pressed="false">Detector map</button>
+            </div>
+            <button class="btn" id="dreveal" type="button">Show answer</button>
+            <button class="btn" id="dnew" type="button">New image</button>
+          </div>
+          <p class="status" id="dstat" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div>
+          <span class="tag">Certify</span>
+          <h3 style="margin-top:10px">Benchmarks and audits</h3>
+          <p class="q">Would this model or detector hold up in front of a regulator, a court or a customer?</p>
+          <ul>
+            <li>Audit protocols and reporting checklists</li>
+            <li>Leakage-free evaluation and reproductions</li>
+            <li>Open benchmarks built with our intern program</li>
+          </ul>
+          <p class="small muted">Related: conformal prediction wrappers for urban change detection (ICCI 2026), and prediction intervals for ionospheric TEC forecasting that held 90% coverage through geomagnetic storms.</p>
+        </div>
+        <div class="demo">
+          <h4>A forecast that says how sure it is</h4>
+          <p class="muted">Split conformal prediction: measure the forecast's errors on held-out calibration data, then widen every test forecast by the matching quantile. Pick a target coverage and check how often the truth lands inside the band.</p>
+          <div class="fig cf" id="cfig"><svg id="cs" role="img" aria-label="Simulated TEC series with forecast and conformal prediction band"></svg></div>
+          <div class="ctrl">
+            <label class="range">Target coverage <input id="cov" type="range" min="50" max="99" step="1" value="90"><output id="cov-v" class="mono">90%</output></label>
+          </div>
+          <div class="stats" aria-live="polite" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div><b class="mono" id="c-emp">–</b><span>Measured coverage</span></div>
+            <div><b class="mono" id="c-w">–</b><span>Half-width, TECU</span></div>
+            <div><b class="mono" id="c-miss">–</b><span>Hours missed</span></div>
+          </div>
+          <p class="foot">Simulated series, not results from the paper.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="publications">
+  <div class="wrap sg">
+    <h2 class="t">Publications</h2>
+    <div>
+      <div class="filters" role="group" aria-label="Filter publications" id="pf"></div>
+      <ol class="pubs" id="pl"></ol>
+      <p class="foot">* Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=nBbi_8wAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="experience">
+  <div class="wrap sg">
+    <h2 class="t">Experience</h2>
+    <div>
+      <ol class="tl">
+        <li>
+          <div class="when mono">Jun 2026 – present</div>
+          <h3>Research Intern, CVPR Unit</h3>
+          <div class="org">Indian Statistical Institute, Kolkata, jointly with the University of Salford, UK. Supervised by Prof. Umapada Pal and Dr. Shivakumara Palaiahnakote.</div>
+          <ul>
+            <li>Building a vision-language pipeline that reads sentiment in Indian editorial cartoons, where meaning comes from how the drawing and caption work together.</li>
+            <li>Defining categories for satire, political criticism and social conflict so commentary can be tracked systematically.</li>
+            <li>Recognising text in images by modelling each line as a sequence rather than reading characters one at a time.</li>
+            <li>Exploring segmentation-free restoration of degraded images, so recognition doesn't depend on cleanly isolating each character.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when mono">Jan 2026 – present</div>
+          <h3>Co-founder and Lead Researcher, Evineura</h3>
+          <div class="org">Formerly Halo Mind Research. Advised by Dr. Palash Ghosal and Dr. Yogesh Singh (SMIT).</div>
+          <ul>
+            <li>Co-founded a student-led lab that studies how vision systems fail when their inputs are damaged, shifted or manipulated.</li>
+            <li>Lead the Detect pillar (localising edits, sequential detection on video streams, editor attribution) and the Certify pillar (audit protocols, leakage-free evaluation, open benchmarks with the intern program).</li>
+            <li>Lab output includes the DSAA 2026 paper (equal-contribution first author) and the ICCI 2026 paper.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when mono">Aug 2024 – present</div>
+          <h3>Research Assistant and Team Lead</h3>
+          <div class="org">Department of AI and Data Science, SMIT. Supervised by Dr. Palash Ghosal.</div>
+          <ul>
+            <li>Lead a team of undergraduate researchers from choosing problems and designing experiments to writing papers.</li>
+            <li>Projects span space weather, remote sensing, defect detection and medical imaging, including papers at ICVGIP 2026 and WIN 6.0.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when mono">Jul 2023 – Jul 2027 (expected)</div>
+          <h3>B.Tech, Computer Science and Engineering (Data Science)</h3>
+          <div class="org">Sikkim Manipal Institute of Technology, Sikkim, India</div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="projects">
+  <div class="wrap sg">
+    <h2 class="t">Projects</h2>
+    <div class="cols">
+      <div class="proj">
+        <h3>Cross-cycle ionospheric TEC forecasting</h3>
+        <div class="stack">Ongoing, with Dr. Palash Ghosal. PyTorch, deep delta learning, conformal prediction.</div>
+        <ul>
+          <li>CNN-DDL starts from a physical persistence forecast and learns only the correction, with a β-gate driven by real-time solar-wind data deciding how much to apply.</li>
+          <li>Trained on Solar Cycle 25 and tested zero-shot on Solar Cycle 24: 2.30 TECU RMSE during storms, lower than deep sequence baselines and IRI-2020.</li>
+          <li>Split conformal prediction gives every forecast an interval; coverage stayed at 90% even during extreme geomagnetic storms.</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h3>Degraded Ashokan Brahmi script recognition</h3>
+        <div class="stack">Targeting ICDAR 2027. PyTorch, WGAN-GP, SimCLR, BiLSTM-CTC.</div>
+        <ul>
+          <li>Real labelled Brahmi data is scarce, so a WGAN-GP generates 20K+ synthetic characters, and physically motivated degradations build a 150K-sequence training set.</li>
+          <li>Recognition with a SimCLR-pretrained ResNet-34 encoder and a BiLSTM-CTC decoder.</li>
+          <li>Building a character error rate benchmark graded by degradation severity; to our knowledge the first for ancient Indic scripts. With L. Chhetri, A. Anand and G. Sarma.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="service">
+  <div class="wrap sg">
+    <h2 class="t">Service and honours</h2>
+    <div class="cols">
+      <div>
+        <h3>Reviewing</h3>
+        <ul class="clean list">
+          <li>ICVGIP 2026, ACM ICPS</li>
+          <li>IEEE GCON 2026</li>
+          <li>ISCAIE 2027</li>
+          <li>SCES 2027, 9th Students' Conference on Engineering and Systems</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Talks and honours</h3>
+        <ul class="clean list">
+          <li>Short oral, IEEE DSAA 2026, Aerocity, New Delhi</li>
+          <li>Oral, IEEE SPACE 2026, Bengaluru</li>
+          <li>Paper presentation, IEEE GCON 2026, IIT Guwahati</li>
+          <li>NPTEL Elite + Gold, Understanding Incubation and Entrepreneurship, IIT Bombay (98%)</li>
+          <li>NPTEL Elite + Silver, Introduction to Internet of Things, IIT Kharagpur (87%, top 5%)</li>
+        </ul>
+      </div>
+    </div>
+    <div></div>
+    <div style="margin-top:12px">
+      <h3>Skills</h3>
+      <dl class="sk">
+        <dt>Research areas</dt><dd>Synthetic and manipulated image detection, anomaly detection, conformal prediction, robustness under distribution shift, leakage-free evaluation and benchmarking</dd>
+        <dt>Methods</dt><dd>Self-supervised learning, synthetic data generation, frequency-domain analysis</dd>
+        <dt>Models</dt><dd>CNNs, state-space models, GANs, vision-language models</dd>
+        <dt>Programming</dt><dd>Python, C, Java, LaTeX</dd>
+        <dt>Tools</dt><dd>PyTorch, NumPy, Pandas, scikit-learn, OpenCV, Git, Linux</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="contact">
+  <div class="wrap sg">
+    <h2 class="t">Contact</h2>
+    <div>
+      <p class="prose">I'm glad to hear about research positions, collaborations and graduate programs starting Fall 2027.</p>
+      <div class="contact">
+        <a href="mailto:ak2281198@gmail.com"><span>Email</span><b>ak2281198@gmail.com</b></a>
+        <a href="tel:+919734353781"><span>Phone</span><b>+91 97343 53781</b></a>
+        <a href="https://scholar.google.com/citations?user=nBbi_8wAAAAJ&amp;hl=en"><span>Google Scholar</span><b>Aman Kumar</b></a>
+        <a href="https://github.com/amankumar12S"><span>GitHub</span><b>amankumar12S</b></a>
+        <a href="https://www.linkedin.com/in/aman-kumar-4a415a287"><span>LinkedIn</span><b>aman-kumar-4a415a287</b></a>
+        <a href="https://evineura.github.io/"><span>Lab</span><b>Evineura</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Aman Kumar. Kolkata and Sikkim, India.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function randn(r=Math.random){let u=0;while(!u)u=r();const v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fit(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,W:r.width,H:r.height}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- live CUSUM monitor ---------- */
+const mc=$('#mc');
+const M={buf:[],cap:300,S:0,h:5,k:.5,t:0,left:0,start:-1,caught:false,lastEnd:-999,clean:0,fa:0,det:0,miss:0,delay:null,run:!reduce,acc:0,last:0,vis:true};
+function inject(){if(M.left>0)return;M.left=45;M.start=M.t;M.caught=false}
+function step(){
+  if(M.left<=0&&M.t-M.lastEnd>90&&Math.random()<1/260)inject();
+  const tam=M.left>0,x=randn()+(tam?1.25:0);
+  M.S=Math.max(0,M.S+x-M.k);
+  const pre=M.S;let a=0;
+  if(M.S>M.h){if(tam){if(!M.caught){M.caught=true;M.det++;M.delay=M.t-M.start}a=2}else{M.fa++;a=1}M.S=0}
+  if(!tam)M.clean++;
+  M.buf.push({x,pre,tam,a});
+  if(tam){M.left--;if(M.left===0){M.lastEnd=M.t;if(!M.caught)M.miss++}}
+  if(M.buf.length>M.cap)M.buf.shift();
+  M.t++;
+}
+for(let i=0;i<M.cap;i++){if(i===150)inject();step()}
+function readout(){
+  $('#r-caught').textContent=M.det+'/'+(M.det+M.miss);
+  $('#r-delay').textContent=M.delay==null?'–':M.delay;
+  $('#r-fa').textContent=M.fa;
+  $('#r-arl').textContent=M.fa?Math.round(M.clean/M.fa):(M.clean?'> '+M.clean:'–');
+}
+function drawMon(){
+  const {x,W,H}=fit(mc);x.clearRect(0,0,W,H);
+  const ink=css('--ink'),mute=css('--mute'),blue=css('--blue'),al=css('--alarm'),line=css('--line'),bg=css('--bg');
+  const n=M.cap,dx=W/(n-1),off=n-M.buf.length,gap=14,h1=Math.round(H*.55),y2=h1+gap,h2=H-y2-6;
+  x.fillStyle=al;x.globalAlpha=.14;
+  M.buf.forEach((p,i)=>{if(p.tam)x.fillRect((i+off)*dx-dx/2,0,dx+.6,H)});x.globalAlpha=1;
+  x.strokeStyle=line;x.lineWidth=1;x.beginPath();x.moveTo(0,h1+gap/2);x.lineTo(W,h1+gap/2);x.stroke();
+  const ys=v=>8+(h1-12)*(1-(Math.max(-3.5,Math.min(4.5,v))+3.5)/8);
+  x.strokeStyle=ink;x.globalAlpha=.5;x.lineWidth=1.1;x.beginPath();
+  M.buf.forEach((p,i)=>{const X=(i+off)*dx,Y=ys(p.x);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();x.globalAlpha=1;
+  const top=M.h*1.35,yc=v=>y2+h2*(1-Math.min(v,top)/top);
+  x.setLineDash([6,5]);x.strokeStyle=al;x.lineWidth=1.5;x.beginPath();x.moveTo(0,yc(M.h));x.lineTo(W,yc(M.h));x.stroke();x.setLineDash([]);
+  x.strokeStyle=blue;x.lineWidth=2;x.lineJoin='round';x.beginPath();
+  M.buf.forEach((p,i)=>{const X=(i+off)*dx,Y=yc(p.pre);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+  M.buf.forEach((p,i)=>{if(!p.a)return;const X=(i+off)*dx,Y=yc(M.h);
+    x.beginPath();x.arc(X,Y,5.5,0,7);
+    if(p.a===2){x.fillStyle=al;x.fill()}else{x.fillStyle=bg;x.fill();x.strokeStyle=mute;x.lineWidth=2;x.stroke()}});
+}
+function setRun(r){M.run=r;$('#pause').textContent=r?'Pause':'Play';$('#pause').setAttribute('aria-pressed',String(!r));$('#live').classList.toggle('paused',!r);$('#live-t').textContent=r?'Live':'Paused'}
+setRun(M.run);
+$('#pause').addEventListener('click',()=>setRun(!M.run));
+$('#inject').addEventListener('click',()=>{inject();if(!M.run)setRun(true)});
+$('#hth').addEventListener('input',e=>{M.h=+e.target.value;$('#h-val').textContent=M.h.toFixed(1);M.fa=M.det=M.miss=M.clean=0;M.delay=null;M.caught=M.left>0;readout();drawMon()});
+const io=new IntersectionObserver(es=>{M.vis=es[0].isIntersecting});io.observe(mc);
+const mro=new ResizeObserver(()=>drawMon());mro.observe(mc);
+function loop(ts){
+  const dt=Math.min(120,ts-(M.last||ts));M.last=ts;
+  if(M.run&&M.vis){M.acc+=dt;let moved=false;while(M.acc>=33){step();M.acc-=33;moved=true}if(moved){drawMon();readout()}}
+  requestAnimationFrame(loop);
+}
+readout();drawMon();requestAnimationFrame(loop);
+
+/* ---------- find the edit ---------- */
+const N=128,dc=$('#dc'),offc=document.createElement('canvas');offc.width=offc.height=N;const octx=offc.getContext('2d');
+function vnoise(cell){const g=Math.ceil(N/cell)+2,G=Float32Array.from({length:g*g},()=>Math.random()),o=new Float32Array(N*N),sm=t=>t*t*(3-2*t);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const fx=x/cell,fy=y/cell,ix=fx|0,iy=fy|0,tx=sm(fx-ix),ty=sm(fy-iy),a=G[iy*g+ix],b=G[iy*g+ix+1],c=G[(iy+1)*g+ix],d=G[(iy+1)*g+ix+1];o[y*N+x]=a+(b-a)*tx+(c-a)*ty+(a-b-c+d)*tx*ty}return o}
+function blur(a){const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0,c=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<N&&Y<N){s+=a[Y*N+X];c++}}o[y*N+x]=s/c}return o}
+function makeScene(){
+  const o=[vnoise(40),vnoise(18),vnoise(8),vnoise(4)],w=[.5,.25,.15,.1],base=new Float32Array(N*N);
+  for(let i=0;i<N*N;i++)base[i]=o[0][i]*w[0]+o[1][i]*w[1]+o[2][i]*w[2]+o[3][i]*w[3];
+  let mn=1e9,mx=-1e9;for(const v of base){if(v<mn)mn=v;if(v>mx)mx=v}
+  for(let i=0;i<N*N;i++)base[i]=.12+.76*(base[i]-mn)/(mx-mn);
+  const bw=30+(Math.random()*16|0),bh=26+(Math.random()*14|0),bx=8+(Math.random()*(N-bw-16)|0),by=8+(Math.random()*(N-bh-16)|0);
+  const sm=blur(blur(base)),img=new Float32Array(N*N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,inP=x>=bx&&x<bx+bw&&y>=by&&y<by+bh;img[i]=inP?sm[i]+randn()*.008:base[i]+randn()*.038}
+  const b=blur(img),res=new Float32Array(N*N);for(let i=0;i<N*N;i++)res[i]=Math.abs(img[i]-b[i]);
+  const B=8,nb=N/B,e=new Float32Array(nb*nb);
+  for(let j=0;j<nb;j++)for(let i=0;i<nb;i++){let s=0;for(let y=0;y<B;y++)for(let x=0;x<B;x++)s+=res[(j*B+y)*N+i*B+x];e[j*nb+i]=s/(B*B)}
+  const srt=[...e].sort((p,q)=>p-q),med=srt[srt.length>>1],mad=[...e].map(v=>Math.abs(v-med)).sort((p,q)=>p-q)[e.length>>1]*1.4826+1e-6;
+  const sc=Array.from(e,v=>(med-v)/mad);
+  // largest 4-connected component of blocks scoring above 3
+  const seen=new Uint8Array(nb*nb);let best=[];
+  for(let k=0;k<nb*nb;k++){if(seen[k]||sc[k]<=3)continue;const comp=[],st=[k];seen[k]=1;
+    while(st.length){const c=st.pop();comp.push(c);const ci=c%nb,cj=c/nb|0;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([u,v])=>{const ni=ci+u,nj=cj+v,nk=nj*nb+ni;if(ni>=0&&nj>=0&&ni<nb&&nj<nb&&!seen[nk]&&sc[nk]>3){seen[nk]=1;st.push(nk)}})}
+    if(comp.length>best.length)best=comp}
+  let pred=null;
+  if(best.length){let x0=N,y0=N,x1=0,y1=0;best.forEach(k=>{const i=k%nb,j=k/nb|0;x0=Math.min(x0,i*B);y0=Math.min(y0,j*B);x1=Math.max(x1,i*B+B);y1=Math.max(y1,j*B+B)});pred={x:x0,y:y0,w:x1-x0,h:y1-y0}}
+  return{img,res,sc,nb,B,box:{x:bx,y:by,w:bw,h:bh},pred,guess:null}
+}
+function iou(a,b){if(!a||!b)return 0;const x0=Math.max(a.x,b.x),y0=Math.max(a.y,b.y),x1=Math.min(a.x+a.w,b.x+b.w),y1=Math.min(a.y+a.h,b.y+b.h),I=Math.max(0,x1-x0)*Math.max(0,y1-y0);return I/(a.w*a.h+b.w*b.h-I)}
+let D=makeScene(),view='img',revealed=false;
+const intro='Click the image where you think the edit is.';
+function drawD(){
+  const id=octx.createImageData(N,N),p=id.data;
+  for(let i=0;i<N*N;i++){let r,g,b;
+    if(view==='res'){const v=Math.min(1,D.res[i]*16)*255;r=g=b=v}
+    else{const v=D.img[i];r=34+v*214;g=30+v*206;b=26+v*192;if(view==='map'){r*=.42;g*=.42;b*=.42}}
+    p[i*4]=r;p[i*4+1]=g;p[i*4+2]=b;p[i*4+3]=255}
+  octx.putImageData(id,0,0);
+  const {x,W}=fit(dc),s=W/N;x.imageSmoothingEnabled=true;x.drawImage(offc,0,0,W,W);
+  if(view==='map'){const al=css('--alarm');D.sc.forEach((v,k)=>{if(v<=2)return;const i=k%D.nb,j=k/D.nb|0;x.globalAlpha=Math.min(.6,.2+(v-2)/10);x.fillStyle=al;x.fillRect(i*D.B*s,j*D.B*s,D.B*s,D.B*s)});x.globalAlpha=1}
+  if(revealed){
+    const b=D.box;x.lineWidth=2.5;x.setLineDash([7,5]);x.strokeStyle='#ffffff';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=4;x.strokeRect(b.x*s,b.y*s,b.w*s,b.h*s);x.setLineDash([]);
+    if(D.pred){const q=D.pred;x.strokeStyle='#8fb0ff';x.strokeRect(q.x*s,q.y*s,q.w*s,q.h*s)}x.shadowBlur=0}
+  if(D.guess){const gx=D.guess.x*s,gy=D.guess.y*s;x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.6)';x.beginPath();x.arc(gx,gy,10,0,7);x.stroke();x.lineWidth=2;x.strokeStyle='#fff';x.beginPath();x.arc(gx,gy,10,0,7);x.moveTo(gx-16,gy);x.lineTo(gx-5,gy);x.moveTo(gx+5,gy);x.lineTo(gx+16,gy);x.moveTo(gx,gy-16);x.lineTo(gx,gy-5);x.moveTo(gx,gy+5);x.lineTo(gx,gy+16);x.stroke()}
+}
+function reveal(){
+  revealed=true;const b=D.box,g=D.guess;let t='';
+  if(g)t=(g.x>=b.x&&g.x<b.x+b.w&&g.y>=b.y&&g.y<b.y+b.h)?'You found it. ':'Not quite: the edit is inside the dashed white box. ';
+  else t='The edit is inside the dashed white box. ';
+  t+=D.pred?`The detector's guess (blue box) overlaps it with IoU ${iou(D.pred,b).toFixed(2)}. Switch to Residual to see why.`:'The detector found nothing above its threshold on this one.';
+  $('#dstat').textContent=t;drawD();
+}
+dc.addEventListener('click',e=>{const r=dc.getBoundingClientRect();D.guess={x:(e.clientX-r.left)/r.width*N,y:(e.clientY-r.top)/r.height*N};reveal()});
+dc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
+$('#dreveal').addEventListener('click',reveal);
+$('#dnew').addEventListener('click',()=>{D=makeScene();revealed=false;$('#dstat').textContent=intro;drawD()});
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;$$('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));drawD()}));
+$('#dstat').textContent=intro;
+const dro=new ResizeObserver(()=>drawD());dro.observe(dc);
+
+/* ---------- conformal band ---------- */
+const R=mulberry(11),T=240,CAL=120,tr=[],pr=[];let ar=0;
+for(let t=0;t<T;t++){const d=Math.max(0,Math.sin(2*Math.PI*(t-7)/24)),st=t>=166&&t<202,storm=st?8*Math.sin(Math.PI*(t-166)/36):0;
+  tr.push(8+16*d**1.4+storm+randn(R)*.5);ar=.55*ar+randn(R)*(1.15+(st?.35:0));pr.push(tr[t]+ar)}
+const calS=tr.slice(0,CAL).map((v,i)=>Math.abs(v-pr[i])).sort((a,b)=>a-b);
+const qOf=c=>calS[Math.min(CAL-1,Math.ceil((CAL+1)*c)-1)];
+const qMax=qOf(.99),yMax=Math.ceil((Math.max(...tr,...pr)+qMax+5)/5)*5;
+const cs=$('#cs');
+function drawC(){
+  const c=+$('#cov').value/100,q=qOf(c),W=cs.clientWidth,H=cs.clientHeight,narrow=W<520;
+  const L=narrow?30:40,Rr=10,Tp=10,Bt=26,iw=W-L-Rr,ih=H-Tp-Bt,X=t=>L+iw*t/(T-1),Y=v=>Tp+ih*(1-v/yMax);
+  const ink=css('--ink'),mute=css('--mute'),blue=css('--blue'),al=css('--alarm'),line=css('--line'),panel=css('--panel');
+  let h=`<rect x="${L}" y="${Tp}" width="${X(CAL-.5)-L}" height="${ih}" fill="${panel}"/>`;
+  for(let v=0;v<=yMax;v+=10)h+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mute}">${v}</text>`;
+  for(let d=0;d<10;d+=narrow?2:1)h+=`<text x="${X(d*24+12)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${mute}">${narrow?'d':'day '}${d+1}</text>`;
+  h+=`<text x="${L+8}" y="${Tp+16}" font-size="12" fill="${mute}">Calibration</text><text x="${X(CAL)+8}" y="${Tp+16}" font-size="12" fill="${mute}">Test</text>`;
+  let up='',dn='';for(let t=CAL;t<T;t++){up+=`${X(t)},${Y(pr[t]+q)} `;dn=`${X(t)},${Y(Math.max(0,pr[t]-q))} `+dn}
+  h+=`<polygon points="${up}${dn}" fill="${blue}" fill-opacity=".18"/>`;
+  h+=`<polyline points="${pr.map((v,t)=>X(t)+','+Y(v)).join(' ')}" fill="none" stroke="${blue}" stroke-width="1.6"/>`;
+  h+=`<polyline points="${tr.map((v,t)=>X(t)+','+Y(v)).join(' ')}" fill="none" stroke="${ink}" stroke-width="1.3" stroke-opacity=".8"/>`;
+  let miss=0;for(let t=CAL;t<T;t++)if(Math.abs(tr[t]-pr[t])>q){miss++;h+=`<circle cx="${X(t)}" cy="${Y(tr[t])}" r="3.2" fill="${al}"/>`}
+  h+=`<text x="${W-Rr-4}" y="${Tp+16}" text-anchor="end" font-size="12" fill="${mute}">TECU</text>`;
+  cs.innerHTML=h;
+  $('#cov-v').textContent=Math.round(c*100)+'%';
+  $('#c-emp').textContent=((1-miss/(T-CAL))*100).toFixed(1)+'%';
+  $('#c-w').textContent='± '+q.toFixed(2);
+  $('#c-miss').textContent=miss+'/'+(T-CAL);
+}
+$('#cov').addEventListener('input',drawC);
+const cro=new ResizeObserver(()=>drawC());cro.observe(cs);
+
+/* ---------- publications ---------- */
+// Add your code / paper URLs here; empty links are hidden.
+const P=[
+ {t:'SpectraForge: Domain-equalized frequency-spatial fusion for synthetic dermatology detection',a:'Aman Kumar*, Latchan Chhetri*, Dishant Das*',v:'IEEE International Conference on Data Science and Advanced Analytics (DSAA), 2026',badge:'Short oral',f:['first','oral'],code:'',paper:''},
+ {t:'Interpretable solar panel defect detection via fuzzy rule extraction from hierarchical vision models',a:'Latchan Chhetri*, Aman Kumar*, Dishant Das, Palash Ghosal',v:'Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP), 2026, ACM ICPS',f:['first'],code:'',paper:''},
+ {t:'DDV-GNet: High-throughput defect detection for space manufacturing via deep delta gated networks',a:'Latchan Chhetri, Aman Kumar',v:'IEEE Space, Aerospace and Defence Conference (SPACE), 2026',badge:'Oral',f:['oral'],code:'',paper:''},
+ {t:'Optimizing deep learning for brain tumor classification: A comparative ablation study of preprocessing and augmentation strategies',a:'Latchan Chhetri, Aman Kumar',v:'IEEE Guwahati Subsection Conference (GCON), 2026',f:[],code:'',paper:''},
+ {t:'Risk-controlled urban change detection: Conformal prediction wrappers for provable reliability in high-resolution satellite imagery',a:'Ankona Mukherjee, Aman Kumar, S. Bala, S. R. Varma, Ayush Anand, Hrishikesh Das, Latchan Chhetri',v:'International Conference on Computational Intelligence (ICCI), 2026, Taylor & Francis',badge:'Oral',f:['oral'],code:'',paper:''},
+ {t:'Intrinsic neural firewalls for cyber-physical systems: Robust anomaly rejection via deep delta residual overwrites',a:'R. Das, Latchan Chhetri, Aman Kumar, Palash Ghosal',v:'International Conference on Web 6.0 and Industry 6.0 (WIN 6.0), 2026, Springer',badge:'Oral',f:['oral'],code:'',paper:''},
+ {t:'DVARA: Frequency gates for adapting frozen underwater image enhancement networks',a:'Aman Kumar*, Ayush Anand*, Latchan Chhetri*',v:'Preprints.org, 2026',badge:'Preprint',f:['first','pre'],code:'',paper:''}
+];
+const F=[['all','All'],['first','First author'],['oral','Orals'],['pre','Preprints']];
+let pfSel='all';
+function renderP(){
+  $('#pf').innerHTML=F.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===pfSel}">${l}<em>${k==='all'?P.length:P.filter(p=>p.f.includes(k)).length}</em></button>`).join('');
+  $('#pl').innerHTML=P.map((p,i)=>({p,i})).filter(o=>pfSel==='all'||o.p.f.includes(pfSel)).map(({p,i})=>`<li><span class="n mono">[${i+1}]</span><div><div class="ti">${esc(p.t)}</div><div class="au">${esc(p.a).replace(/Aman Kumar\*?/,m=>'<b>'+m+'</b>')}</div><div class="ve"><span>${esc(p.v)}</span>${p.badge?`<span class="tag${p.badge==='Preprint'?'':' red'}">${esc(p.badge)}</span>`:''}${p.paper?`<a href="${esc(p.paper)}">Paper</a>`:''}${p.code?`<a href="${esc(p.code)}">Code</a>`:''}</div></div></li>`).join('');
+  $$('#pf button').forEach(b=>b.addEventListener('click',()=>{pfSel=b.dataset.k;renderP();$(`#pf button[data-k="${pfSel}"]`).focus()}));
+}
+renderP();
+
+/* redraw canvases when the colour scheme changes */
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawMon();drawD();drawC()});
+new MutationObserver(()=>{drawMon();drawD();drawC()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
