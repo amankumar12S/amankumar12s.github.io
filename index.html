@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aman Kumar, AI researcher</title>
-<meta name="description" content="Aman Kumar, AI researcher in computer vision and NLP. Manipulation and anomaly detection, leakage-free evaluation and calibrated uncertainty. CVPR Unit, ISI Kolkata, with the University of Salford.">
+<title>Aman Kumar | AI Researcher, Trustworthy Computer Vision</title>
+<meta name="description" content="Aman Kumar is an AI researcher working on trustworthy computer vision: manipulation and anomaly detection, leakage-free evaluation and calibrated uncertainty. Research intern at the CVPR Unit, ISI Kolkata, with the University of Salford, and co-founder of Evineura.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aman Kumar, AI researcher">
+<meta property="og:title" content="Aman Kumar | AI Researcher, Trustworthy Computer Vision">
 <meta property="og:description" content="Catching the quiet failures of vision models: manipulation and anomaly detection, honest benchmarks, calibrated uncertainty.">
 <meta property="og:url" content="https://amankumar12s.github.io/">
+<meta property="og:image" content="https://amankumar12s.github.io/photo.jpg">
+<meta property="og:site_name" content="Aman Kumar">
 <meta name="twitter:card" content="summary">
+<meta name="author" content="Aman Kumar">
 <meta name="theme-color" content="#2448d8">
 <link rel="canonical" href="https://amankumar12s.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Aman Kumar", "url": "https://amankumar12s.github.io/", "image": "https://amankumar12s.github.io/photo.jpg", "email": "mailto:ak2281198@gmail.com", "jobTitle": "AI Researcher", "description": "AI researcher working on trustworthy computer vision: manipulation and anomaly detection, leakage-free evaluation and calibrated uncertainty.", "affiliation": [{"@type": "ResearchOrganization", "name": "Computer Vision and Pattern Recognition Unit, Indian Statistical Institute, Kolkata"}, {"@type": "CollegeOrUniversity", "name": "University of Salford"}, {"@type": "Organization", "name": "Evineura", "url": "https://evineura.github.io/"}], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Sikkim Manipal Institute of Technology"}, "knowsAbout": ["Trustworthy computer vision", "Manipulated image detection", "Anomaly detection", "Conformal prediction", "Computer vision", "Natural language processing"], "sameAs": ["https://scholar.google.com/citations?user=nBbi_8wAAAAJ", "https://github.com/amankumar12S", "https://www.linkedin.com/in/aman-kumar-4a415a287/", "https://evineura.github.io/"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232448d8'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -773,7 +777,7 @@ function route(){
   $$('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const pv=V[i-1],nx=V[i+1];
   $('#pager').innerHTML=(pv?`<a href="#${pv[0]}"><span>Previous</span><b>${pv[1]}</b></a>`:'')+(nx?`<a class="nx" href="#${nx[0]}"><span>Next</span><b>${nx[1]}</b></a>`:'');
-  document.title=(v==='home'?'Aman Kumar, AI researcher':V[i][1]+' | Aman Kumar');
+  document.title=(v==='home'?'Aman Kumar | AI Researcher, Trustworthy Computer Vision':V[i][1]+' | Aman Kumar');
   if(tgt&&!V.some(x=>x[0]===h))requestAnimationFrame(()=>tgt.scrollIntoView());else window.scrollTo(0,0);
   requestAnimationFrame(()=>{drawMon();drawD();drawC()});
 }
